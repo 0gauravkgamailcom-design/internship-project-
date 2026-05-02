@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz App</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f0f0f0;
+  text-align: center;
+}
+
+.quiz-box {
+  background: white;
+  padding: 20px;
+  width: 300px;
+  margin: 100px auto;
+  border-radius: 10px;
+}
+
+button {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 80%;
+  cursor: pointer;
+}
+
+.next-btn {
+  background: green;
+  color: white;
+  border: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+  <h2 id="question">Question</h2>
+
+  <button class="option" onclick="selectAnswer(0)"></button>
+  <button class="option" onclick="selectAnswer(1)"></button>
+  <button class="option" onclick="selectAnswer(2)"></button>
+  <button class="option" onclick="selectAnswer(3)"></button>
+
+  <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+
+let questions = [
+  {
+    question: "What is 2 + 2?",
+    options: ["3", "4", "5", "6"],
+    answer: 1
+  },
+  {
+    question: "Capital of India?",
+    options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+    answer: 1
+  },
+  {
+    question: "HTML stands for?",
+    options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tool Markup Language", "None"],
+    answer: 0
+  }
+];
+
+let current = 0;
+let score = 0;
+let selected = -1;
+
+function loadQuestion() {
+  let q = questions[current];
+  document.getElementById("question").innerText = q.question;
+
+  let buttons = document.getElementsByClassName("option");
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].innerText = q.options[i];
+    buttons[i].style.background = "";
+  }
+
+  selected = -1;
+}
+
+function selectAnswer(i) {
+  selected = i;
+
+  let buttons = document.getElementsByClassName("option");
+  for (let btn of buttons) {
+    btn.style.background = "";
+  }
+
+  buttons[i].style.background = "lightgreen";
+}
+
+function nextQuestion() {
+
+  if (selected === -1) {
+    alert("Please select an answer!");
+    return;
+  }
+
+  if (selected === questions[current].answer) {
+    score++;
+  }
+
+  current++;
+
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    document.body.innerHTML = "<h1>Your Score: " + score + "</h1>";
+  }
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
